@@ -22,7 +22,7 @@ Follows the `agentskills.io` (`~/.agents/skills`) standard for **Pi Coding Agent
 
 - **Pi Coding Agent (`pi`)**: Natively scans `~/.agents/skills` out of the box (**0 symlinks**).
 - **OpenCode (`opencode`)**: Configured via `"skills": ["~/.agents/skills"]` in `~/.config/opencode/opencode.json` (**0 symlinks**).
-- **Antigravity (`agy`)**: Uses 1 compatibility symlink (`~/.gemini/config/skills -> ~/.agents/skills`) and syncs `userSettings` via `configs/agy/config.json`.
+- **Antigravity (`agy`)**: Natively scans `~/.agents/skills` out of the box (**0 symlinks**) and syncs `userSettings` via `configs/agy/config.json`.
 - **T3 Code (`t3`)**: Automatically delegates to the active provider (`pi` or `agy`).
 
 ## ⚡ Quick Start
