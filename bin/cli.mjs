@@ -896,7 +896,7 @@ export async function setupPi({ installCli = true, rl = null } = {}) {
   }
 }
 
-export async function setupHarness(id, h, { installCli = true, rl = null, configureT3 = true } = {}) {
+export async function setupHarness(id, h, { installCli = true, rl = null, configureT3 = false } = {}) {
   const cfg = loadHarnessesConfig();
   const canonicalRoot = cfg.skillsRoot || "~/.agents/skills";
   const canonicalSkills = expandHome(canonicalRoot);
@@ -1387,7 +1387,7 @@ export async function runInstall({ only = null, rl = null, applyOnly = false } =
         }
       }
 
-      await setupHarness(id, h, { installCli: !applyOnly, rl, configureT3: shouldConfigureT3 });
+      await setupHarness(id, h, { installCli: !applyOnly, rl, configureT3: false });
     }
   }
 

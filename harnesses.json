@@ -40,8 +40,7 @@
         "id": "antigravity",
         "driver": "antigravity"
       },
-      "skillsMode": "symlink",
-      "skillsPath": "~/.gemini/config/skills",
+      "skillsMode": "native",
       "configDir": "configs/agy",
       "configTarget": "~/.gemini/config/config.json"
     }
