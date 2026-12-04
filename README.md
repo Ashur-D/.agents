@@ -14,12 +14,6 @@ Follows the `agentskills.io` (`~/.agents/skills`) standard for **Pi Coding Agent
     └── t3/              # T3 Code settings, client preferences, keybindings & themes
 ```
 
-## 🧠 How Skill Discovery Works
-
-- **Pi Coding Agent (`pi`)**: Natively scans `~/.agents/skills` out of the box (**0 symlinks**).
-- **Antigravity (`agy`)**: Natively scans `~/.agents/skills` out of the box (**0 symlinks**) and syncs `userSettings` via `configs/agy/config.json`.
-- **T3 Code (`t3`)**: Automatically delegates to the active provider (`pi` or `agy`).
-
 ## ⚡ Quick Start
 
 ```bash
