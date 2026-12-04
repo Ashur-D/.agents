@@ -17,32 +17,8 @@
       "model": "antigravity/claude-opus-5-5"
     },
     {
-      "provider": "antigravity",
-      "model": "claude-opus-5-5"
-    },
-    {
-      "provider": "antigravity",
-      "model": "gemini-4-hydrogen"
-    },
-    {
       "provider": "pi",
       "model": "antigravity/gemini-4-hydrogen"
-    },
-    {
-      "provider": "antigravity",
-      "model": "gemini-4-neon"
-    },
-    {
-      "provider": "antigravity",
-      "model": "gemini-pro-orchestrator-neon"
-    },
-    {
-      "provider": "antigravity",
-      "model": "gemini-pro-orchestrator"
-    },
-    {
-      "provider": "antigravity",
-      "model": "gemini-4-carbon"
     }
   ],
   "providerModelPreferences": {
@@ -104,24 +80,39 @@
       "modelOrder": []
     }
   },
+  "previousWorktreesDirectories": [
+    "~/Projects"
+  ],
   "projectSettingsFolded": true,
   "enableAgentDeviceAccess": true,
   "enableDeviceSupport": true,
   "idleCompaction": "onReturn",
   "guestSharingEnabled": true,
   "linkedEnvironmentsEnabled": true,
-  "defaultTheme": "midnight-lo-fi-studio-reference-edition",
+  "defaultTheme": "ocean-wallpaper",
+  "defaultThemeSetAt": "2026-11-16T01:30:12.069Z",
   "defaultAppearance": "dark",
+  "defaultAppearanceSetAt": "2026-11-16T01:30:12.069Z",
+  "environmentIcon": "linux",
   "threadTitleInstructions": "Keep title to few words. Lead with main subject",
   "providerInstances": {
     "antigravity": {
       "driver": "antigravity",
-      "enabled": true
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "apiKey": "",
+        "gcpProject": "",
+        "gcpLocation": "",
+        "binaryPath": "",
+        "customModels": []
+      }
     },
     "pi": {
       "driver": "pi",
       "displayName": "Pi",
-      "enabled": false
+      "enabled": false,
+      "usageAccess": "allowed"
     },
     "codex": {
       "driver": "codex",
@@ -130,7 +121,8 @@
     "opencode": {
       "driver": "opencode",
       "displayName": "OpenCode",
-      "enabled": true
+      "enabled": true,
+      "usageAccess": "allowed"
     },
     "claudeAgent": {
       "driver": "claudeAgent",

@@ -1,7 +1,31 @@
 {
+  "plugins": {
+    "gdocs": {
+      "installProvenance": {
+        "installedAt": "2026-11-28T17:36:59.709313954Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdocs",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.10"
+      }
+    },
+    "swarm": {
+      "enabled": true
+    }
+  },
+  "sidecars": {
+    "swarm/swarm_board": {
+      "projectId": "7e062bf1-5789-439e-bf24-f157a4e72861",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    }
+  },
   "userSettings": {
     "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS",
     "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_TURBO",
+    "contrast": "CONTRAST_LEVEL_STRONG",
     "conversationWidth": "CONVERSATION_WIDTH_WIDE",
     "customThemeSeedsDark": {
       "background": "#141617",
@@ -10,15 +34,36 @@
       "primary": "#e78a4e",
       "primaryForegroundOverride": "#141617"
     },
+    "customThemeSeedsLight": {
+      "background": "#e1eae6",
+      "foregroundOverride": "#181b1a",
+      "primary": "#366c51"
+    },
+    "enableSoundsForSpecialEvents": false,
     "enableTerminalSandbox": false,
+    "fontSize": 16,
+    "globalPermissionGrants": {
+      "allow": [
+        "read_url(docs.noctalia.dev)",
+        "read_url(assets.noctalia.dev)",
+        "read_url(noctalia.dev)",
+        "read_url(github.com)",
+        "read_url(raw.githubusercontent.com)",
+        "read_url(soundcloud.com)",
+        "read_url(html.duckduckgo.com)"
+      ]
+    },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
-    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M526",
-    "orchestratorModel": "MODEL_PLACEHOLDER_M533",
+    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M525",
+    "orchestratorModel": "MODEL_PLACEHOLDER_M532",
     "permissionGrantsV2Migrated": true,
-    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
     "remoteControlEnabled": true,
+    "remoteControlHostname": "ashr-deep-cosmos",
     "sandboxEnabledAtV2Migration": false,
-    "verboseConversationSteps": true,
-    "voiceVolume": 0
+    "themeMode": "THEME_MODE_DARK",
+    "useAiCredits": false,
+    "verboseAgentChat": false,
+    "voiceName": "Fola",
+    "voiceSpeed": 1
   }
 }
