@@ -57,3 +57,4 @@ Skills remain flat under `skills/<name>/SKILL.md` for `agentskills.io` and harne
 | [blader/humanizer](https://github.com/blader/humanizer) | `humanizer` |
 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd) | `i-have-adhd` |
 | [nykooi1/vibe-wise](https://github.com/nykooi1/vibe-wise) | `vibe-wise` |
+| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | `socratic-tutor` |
