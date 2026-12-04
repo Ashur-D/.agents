@@ -6,16 +6,11 @@ Follows the `agentskills.io` (`~/.agents/skills`) standard for **Pi Coding Agent
 
 ```text
 ~/.agents/
-├── harnesses.json       # Declarative registry of harnesses, T3 Code config & skill modes
 ├── skills/              # Canonical skills (~/.agents/skills — auto-discovered natively)
-├── configs/
-│   ├── agy/             # Antigravity userSettings (config.json)
-│   ├── pi/              # Pi templates & custom-welcome extension
-│   └── t3/              # T3 Code settings, client preferences, keybindings & themes
-└── bin/
-    ├── cli.mjs          # Cross-platform modular CLI
-    ├── setup.sh         # Linux / macOS bootstrapper (prompts to install node/npm if missing)
-    └── setup.ps1        # Windows bootstrapper (prompts to install node/npm if missing)
+└── configs/
+    ├── agy/             # Antigravity userSettings (config.json)
+    ├── pi/              # Pi templates & custom-welcome extension
+    └── t3/              # T3 Code settings, client preferences, keybindings & themes
 ```
 
 ## 🧠 How Skill Discovery Works
