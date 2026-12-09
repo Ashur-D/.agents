@@ -84,8 +84,10 @@
     "~/Projects"
   ],
   "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
   "enableAgentDeviceAccess": true,
   "enableDeviceSupport": true,
+  "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
   "guestSharingEnabled": true,
   "linkedEnvironmentsEnabled": true,
@@ -118,15 +120,15 @@
       "driver": "codex",
       "enabled": false
     },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": false
+    },
     "opencode": {
       "driver": "opencode",
       "displayName": "OpenCode",
       "enabled": true,
       "usageAccess": "allowed"
-    },
-    "claudeAgent": {
-      "driver": "claudeAgent",
-      "enabled": false
     }
   },
   "usageModelAliases": {
