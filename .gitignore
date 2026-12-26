@@ -20,6 +20,9 @@ node_modules/
 auth.json
 antigravity-accounts.json
 
+# Machine-specific skill notes
+skills/*/local.md
+
 # Ignore local themes (e.g. noctalia)
 configs/pi/themes/
 *noctalia*

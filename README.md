@@ -1,6 +1,6 @@
 # 🚀 Universal AI Skills & Harness Setup (`~/.agents`)
 
-Follows the `agentskills.io` (`~/.agents/skills`) standard for **Pi Coding Agent**, **OpenCode**, **Antigravity (`agy`)**, and **T3 Code**.
+Follows the `agentskills.io` (`~/.agents/skills`) standard for **Pi Coding Agent**, **OpenCode**, **Antigravity (`agy`)**, **T3 Code**, and **Claude Code**.
 
 ## 📦 Architecture
 
@@ -23,8 +23,10 @@ git clone https://github.com/Ashur-D/.agents.git ~/.agents
 
 ## 🛠️ Syncing Settings
 
-- `~/.agents/sync.sh sync` — Copy local `pi`, `t3`, and `agy` configs into `configs/`, commit, and push to GitHub
-- `~/.agents/sync.sh apply` — Copy `configs/` from this repo to your local `pi`, `t3`, and `agy` paths
+- `~/.agents/sync.sh sync` — Copy local `pi`, `t3`, and `agy` configs into `configs/`, then commit and push them with any new or changed skills. This repo is public, so check new skills first
+- `~/.agents/sync.sh apply` — Copy `configs/` from this repo to your local `pi`, `t3`, and `agy` paths, and link the Pi extras and Claude Code skills
+
+Machine-specific notes go in `skills/<name>/local.md`, which git ignores.
 
 ## 📚 Installed Skills & Sources
 
@@ -32,7 +34,7 @@ Skills remain flat under `skills/<name>/SKILL.md` for `agentskills.io` and harne
 
 | Creator / Repo | Skills |
 | :--- | :--- |
-| **Custom** | `tech-ethics-writer` |
+| **Custom** | `tech-ethics-writer`, `laptop-agents`, `laptop-agents-elaris` |
 | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) (`pstack`) | `teach`, `how`, `why`, `technical-writing`, `unslop` |
 | [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills) | `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `writing-skills` |
 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills) | `grilling`, `improve-codebase-architecture`, `triage` |
