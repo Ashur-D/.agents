@@ -156,33 +156,5 @@
   "usageModelAliases": {
     "gemini-3.8-flash-n": "antigravity/gemini-3.8-flash",
     "gemini-4-argon-trial": "antigravity/gemini-4-argon"
-  },
-  "mcpServers": {
-    "roblox-studio": {
-      "enabled": true,
-      "transport": {
-        "type": "stdio",
-        "command": "/home/ash/.local/bin/rbxmcp",
-        "args": [
-          "serve"
-        ],
-        "env": []
-      }
-    },
-    "trace": {
-      "enabled": true,
-      "transport": {
-        "type": "http",
-        "url": "https://trace.mohak.dev/mcp",
-        "headers": [
-          {
-            "name": "Authorization",
-            "value": "",
-            "sensitive": true,
-            "valueRedacted": true
-          }
-        ]
-      }
-    }
   }
 }
