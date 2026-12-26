@@ -168,6 +168,21 @@
         ],
         "env": []
       }
+    },
+    "trace": {
+      "enabled": true,
+      "transport": {
+        "type": "http",
+        "url": "https://trace.mohak.dev/mcp",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "",
+            "sensitive": true,
+            "valueRedacted": true
+          }
+        ]
+      }
     }
   }
 }

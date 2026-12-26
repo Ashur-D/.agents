@@ -7,7 +7,17 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gdocs",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.10"
+        "version": "0.0.11"
+      }
+    },
+    "obsidian": {
+      "installProvenance": {
+        "installedAt": "2026-12-21T00:18:23.140836934Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/obsidian",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "1.2.3"
       }
     },
     "swarm": {
@@ -25,6 +35,7 @@
     "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS",
     "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
     "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_TURBO",
+    "contextUsageIndicatorEnabled": true,
     "contrast": "CONTRAST_LEVEL_STRONG",
     "conversationWidth": "CONVERSATION_WIDTH_WIDE",
     "customThemeSeedsDark": {
@@ -54,7 +65,7 @@
       ]
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
-    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M525",
+    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M557",
     "orchestratorModel": "MODEL_PLACEHOLDER_M532",
     "permissionGrantsV2Migrated": true,
     "remoteControlEnabled": true,
