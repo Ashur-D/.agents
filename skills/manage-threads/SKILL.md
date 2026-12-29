@@ -20,6 +20,7 @@ unreleased security work out of `SKILL.md`.
 |---|---|
 | Start a thread | When the user asks for one |
 | Push, open a PR, comment on an issue | Only when the user says yes to that one |
+| Create an issue for a thread's work | When the user asks, or `local.md` says it is standing |
 | Merge | Never; maintainers do it |
 | Restart a thread the user stopped | Only when they name that thread |
 | Credit an AI in commits or PRs | Never |
@@ -38,7 +39,8 @@ stops after showing its result.
    `origin/main`, and the account, model and effort the user named, or else the
    defaults in `local.md`.
 3. Add it to the project's group with `t3_thread_group`.
-4. Give the user its link, what it will do, and where it will stop and ask.
+4. Give it an issue, if the project tracks work that way (see below).
+5. Give the user its link, what it will do, and where it will stop and ask.
 
 The new thread sees only its brief. Include:
 
@@ -64,6 +66,39 @@ Brief the thread to discuss first and build later:
 3. It shows the user two or three options beside today's version, as pictures,
    or GIFs for motion, with a recommendation.
 4. It waits. Mockup code stays uncommitted until the user picks.
+
+## Issues and the tracker
+
+Every thread working on a change has one issue. Questions, stopped threads and
+plans nobody has approved don't need one.
+
+1. Search open and closed issues for the same problem. Link an existing one only
+   if its description matches, not just its title. A closed issue about a
+   different bug is not a match.
+2. Otherwise create one from the repository's template: the problem, how to
+   reproduce it, and what should happen. Use existing labels, assign the user,
+   and don't promise a design that is still undecided. Issues may be public.
+3. Reference it from the PR the way the project asks, often `Refs #N` so that
+   merging doesn't close it. Link it to the thread with `link_issue`, note it in
+   the to-do file, and tell the thread if it is running.
+4. Set its status in the tracker:
+
+| Status | When |
+|---|---|
+| Backlog | Not fixed, nobody working on it |
+| Todo | Agreed to do next |
+| In Progress | A thread or draft PR is working on it |
+| In Review | A PR is ready for review |
+| Done | The fix is verified, not only merged |
+
+Before writing to a tracker, check who shares the workspace and whether it syncs
+somewhere public. Don't import chat history into a shared one. Change only the
+cards the user approved, read each one before and after, and never mark one Done
+or Duplicate from its title alone.
+
+If a tracker needs an API key, ask for it with `request_secret` and `delivery`
+`file`, use it for that job only, delete the file, and remind the user to revoke
+the key.
 
 ## Heavy work
 
@@ -98,7 +133,8 @@ Do this without being asked, for each merged PR:
    `--force` when it has submodules, so do step 2 first.
 4. If anything is left over, keep the worktree and tell the user what is in it.
 
-Keep the branch, and any branch holding pictures the PR still shows. Don't
+Leave its issue open until the fix is verified; the maintainers close it. Keep the
+branch, and any branch holding pictures the PR still shows. Don't
 settle a thread that has another open PR.
 
 ## Pause and resume
