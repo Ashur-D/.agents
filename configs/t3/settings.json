@@ -1,7 +1,6 @@
 {
   "defaultThreadEnvMode": "worktree",
   "fastWorktreeCheckout": true,
-  "worktreeSubmodules": "top-level",
   "defaultAutoPull": true,
   "storageCleanup": {
     "worktreeAfterDays": 14,
