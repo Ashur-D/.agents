@@ -21,7 +21,6 @@
       }
     ]
   },
-  "idleCompaction": "onReturn",
   "threadGroupsEnabled": true,
   "promptSuggestionsEnabled": false
 }
