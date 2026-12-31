@@ -12,8 +12,8 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 
 ## Elaris / Coding
 
-- **Worktree-first workflow:** `defaultThreadEnvMode: "worktree"`, `fastWorktreeCheckout: true`, `defaultAutoPull: true`. Note that setting `defaultThreadEnvMode: "worktree"` globally intentionally overrides any repo's `t3.json` so all project threads use worktrees.
-- **Submodules & Elaris `t3.json`:** `worktreeSubmodules` is intentionally left unset in `settings.json` because T3's precedence is `project override` → `settings.json` → `t3.json` → `defaults`. Elaris has a checked-in `t3.json`: `worktreeSubmodules: "none"` applies automatically, while `UI setup` and `Check` must be imported once per machine via **Settings → Projects → Actions → Import scripts**. Note that T3 skips `runOnWorktreeCreate` for worktrees created by an agent below Full access, so run `UI setup` manually when using Auto for Claude.
+- **Worktree-first workflow:** `defaultThreadEnvMode: "worktree"`, `fastWorktreeCheckout: true` (on macOS, clones a cached checkout; on other platforms, recent T3 builds — checked in 0.1.19 nightly — prepare the worktree while you type), `defaultAutoPull: true`. Note that setting `defaultThreadEnvMode: "worktree"` globally intentionally overrides any repo's `t3.json` so all project threads use worktrees.
+- **Submodules & Elaris `t3.json`:** `worktreeSubmodules` is intentionally left unset in `settings.json` because T3's precedence is `project override` → `settings.json` → `t3.json` → `defaults`. Elaris has a checked-in `t3.json`: `worktreeSubmodules: "none"` applies automatically, while `UI setup` and `Check` must be imported once per machine via **Settings → Projects → Elaris → Actions → Import scripts**. T3 skips `UI setup` only when an agent below Full access creates the worktree; it still runs when you open the thread yourself, including in Claude Auto.
 - **Git & PR defaults:** `branchNamingMode: "semantic"`, `pullRequestMergeMethod: "squash"`, `removeAgentCreditsOnMerge: true` (opt-out if you prefer keeping AI co-author lines).
 - **Cleanup & resource hygiene:** `storageCleanup` prunes worktrees after 14 days and on merge/delete/unchanged (keeps uncommitted changes, though gitignored files like local `.env` are only protected if `worktreeKeepWhen` is `"any-local-files"`). *Idle compaction* (`"onReturn"`), *resume after limits* (off), and *background activity* (balanced) stay at T3's built-in defaults.
 - **Optional Labs DB cleanup:** `deleteOldToolCalls: true` is intentionally omitted from `settings.json` because it permanently deletes old tool calls/reasoning (2d for idle subagents, 30d for other threads once the DB exceeds 1 GiB). Enable it manually in Settings → Labs if you want it.
@@ -45,8 +45,8 @@ Kept separate from the core files so peers keep their own theme, fonts, and layo
    }
    ```
 4. **Optional 1-click toggles** (left out of the shared JSON so peers opt in deliberately):
-   - `settings.json`: `deleteOldToolCalls: true` (Labs DB pruning), `guestSharingEnabled: true`, `enableDeviceSupport: true`
-   - `client-settings.json`: `mathRenderingEnabled: true`, `threadDetailsItems.scripts: true`
+   - `settings.json`: `deleteOldToolCalls: true` (Labs DB pruning), `guestSharingEnabled: true`, `enableDeviceSupport: true` + `enableAgentDeviceAccess: true` (both are needed for agents to control simulators/emulators)
+   - `client-settings.json`: `mathRenderingEnabled: true`
 
 ## For Agents
 
@@ -75,5 +75,5 @@ Because deep-merge never deletes keys, anyone who applied an earlier revision of
   - `idleCompaction` (redundant — `"onReturn"` is T3's default)
   - `githubStarPromptDismissed`
   - `defaultTheme` and `defaultAppearance` (only if you did not want **Ash's Look**)
-- **`~/.t3/userdata/client-settings.json`:** any keys merged from the removed `client-settings.json` preset (all were T3 defaults except `mathRenderingEnabled`), plus `labsWarningAccepted`.
+- **`~/.t3/userdata/client-settings.json`:** earlier revisions (PRs #2–#3) included non-default client settings beyond `mathRenderingEnabled` (such as `notificationMode`, `inAppNotificationsEnabled`, `loadBalancingEnabled`, `environmentIdentificationMode`, `speechLanguage`, `githubStarPromptDismissed`, `labsWarningAccepted`, and `threadDetailsItems`) — review those keys before deleting them.
 - **`~/.t3/userdata/keybindings.json`:** remove or reset if you copied the old full default list from an earlier revision.
