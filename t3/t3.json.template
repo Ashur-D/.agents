@@ -1,8 +1,8 @@
-// Per-repo T3 Code project configuration template.
+// Per-repo T3 Code project configuration template (mirrored from Elaris).
 //
 // How to adapt for a repository:
-// 1. Copy this file to `<repo-root>/t3.json`.
-// 2. Replace the `<PLACEHOLDER>` values below with your project's commands.
+// 1. Copy this file to `<repo-root>/t3.json` (only when asked).
+// 2. Replace the commands/names below if adapting for another repo (e.g. `pnpm install`).
 // 3. Remove all `//` comment lines — `t3.json` must be valid strict JSON.
 //
 // Precedence in T3 Code (highest to lowest):
@@ -12,20 +12,6 @@
 //   4. Built-in defaults
 //
 // Schema reference: https://t3.codes/schema/t3.json
-//
-// Elaris example:
-//   - "worktreeSubmodules": "none"
-//   - Setup script:
-//       "name": "UI setup",
-//       "command": "./elaris setup --ui --skip-system-deps",
-//       "icon": "configure",
-//       "runOnWorktreeCreate": true,
-//       "async": false
-//   - Check script:
-//       "name": "Check",
-//       "command": "./elaris check",
-//       "icon": "test",
-//       "runOnWorktreeCreate": false
 {
   "$schema": "https://t3.codes/schema/t3.json",
 
@@ -33,36 +19,28 @@
   // Omit to inherit your global defaultThreadEnvMode.
   "defaultThreadEnvMode": "worktree",
 
-  // Optional: "recursive" | "top-level" | "none".
-  // Set to "none" if your setup script initializes submodules itself (e.g. Elaris),
-  // or omit to inherit your global worktreeSubmodules setting.
-  "worktreeSubmodules": "<top-level|none|recursive>",
+  // "none" skips git submodule checkout because the setup script handles it.
+  // Allowed values: "recursive" | "top-level" | "none".
+  "worktreeSubmodules": "none",
 
-  // Project actions shown in the T3 Code scripts menu.
+  // Project actions shown in the T3 Code scripts menu and thread details panel.
   // Allowed icon values: "play", "test", "lint", "configure", "build", "debug".
   // Tip: `$T3CODE_PROJECT_ROOT` points to the main checkout if you need to symlink
   // gitignored files such as `.env` into a fresh worktree.
   "scripts": [
     {
       // Runs automatically right after T3 creates a new worktree for a thread.
-      // Examples:
-      //   Elaris:  "./elaris setup --ui --skip-system-deps"
-      //   Node/JS: "pnpm install && ln -sf \"$T3CODE_PROJECT_ROOT/.env\" .env"
-      "name": "<Setup Worktree>",
-      "command": "<SETUP_COMMAND>",
+      // `async: false` holds the agent until setup finishes.
+      "name": "UI setup",
+      "command": "./elaris setup --ui --skip-system-deps",
       "icon": "configure",
       "runOnWorktreeCreate": true,
-      // Set `async: false` to hold the agent until setup finishes.
-      // Set `async: true` (default) to let the agent start immediately in parallel.
       "async": false
     },
     {
-      // Optional manual check/test action available from the T3 scripts menu.
-      // Examples:
-      //   Elaris:  "./elaris check"
-      //   Node/JS: "pnpm test"
-      "name": "<Check>",
-      "command": "<CHECK_COMMAND>",
+      // Manual check action available from the T3 scripts menu / thread details panel.
+      "name": "Check",
+      "command": "./elaris check",
       "icon": "test",
       "runOnWorktreeCreate": false
     }
