@@ -44,6 +44,9 @@ Kept separate from the core files so peers keep their own theme, fonts, and layo
      "fontFamilySans": "Maple Mono"
    }
    ```
+4. **Optional 1-click toggles** (left out of the shared JSON so peers opt in deliberately):
+   - `settings.json`: `deleteOldToolCalls: true` (Labs DB pruning), `guestSharingEnabled: true`, `enableDeviceSupport: true`
+   - `client-settings.json`: `mathRenderingEnabled: true`, `threadDetailsItems.scripts: true`
 
 ## For Agents
 
