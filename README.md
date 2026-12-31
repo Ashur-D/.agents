@@ -10,7 +10,7 @@ Follows the `agentskills.io` (`~/.agents/skills`) standard for **Pi Coding Agent
 ├── skills/              # Canonical skills (~/.agents/skills — auto-discovered natively)
 └── configs/
     ├── pi/              # Pi settings
-    └── t3/              # Portable T3 Code workflow settings, template & Ash's optional personal settings (deep-merge; see configs/t3/README.md)
+    └── t3/              # Portable T3 Code settings, theme & template (deep-merge; see configs/t3/README.md)
 ```
 
 ## ⚡ Quick Start
