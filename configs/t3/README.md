@@ -29,7 +29,7 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 
 Kept separate from the core files so peers keep their own theme, fonts, and layout when merging. If you also want Ash's visual setup:
 
-1. Copy `t3/themes/live-glass.json` to `~/.t3/userdata/themes/live-glass.json`.
+1. Copy `configs/t3/themes/live-glass.json` to `~/.t3/userdata/themes/live-glass.json`.
 2. Merge into `~/.t3/userdata/settings.json`:
    ```json
    {
@@ -59,10 +59,10 @@ Kept separate from the core files so peers keep their own theme, fonts, and layo
 
 When applying this setup on a new machine, **deep-merge** into the existing files in `~/.t3/userdata/` — **never overwrite**:
 
-1. Fetch the workflow files from `https://github.com/Ashur-D/.agents` (raw base: `https://raw.githubusercontent.com/Ashur-D/.agents/main/t3/`):
-   - `t3/settings.json` → deep-merge into `~/.t3/userdata/settings.json`
-   - `t3/client-settings.json` → deep-merge into `~/.t3/userdata/client-settings.json`
-   - Only apply **Ash's Look (Optional)** (`t3/themes/live-glass.json` + the theme/font/layout snippet above) if the user asks for it.
+1. Fetch the workflow files from `https://github.com/Ashur-D/.agents` (raw base: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/`):
+   - `configs/t3/settings.json` → deep-merge into `~/.t3/userdata/settings.json`
+   - `configs/t3/client-settings.json` → deep-merge into `~/.t3/userdata/client-settings.json`
+   - Only apply **Ash's Look (Optional)** (`configs/t3/themes/live-glass.json` + the theme/font/layout snippet above) if the user asks for it.
 2. **Always preserve existing machine-local keys**, especially:
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
    - `projectSettingsOverrides` and `projectScriptOverrides` (per-machine project IDs)
@@ -70,4 +70,4 @@ When applying this setup on a new machine, **deep-merge** into the existing file
    - `previousWorktreesDirectories`, `environmentIcon`, `voiceMicrophone`, `voiceMicrophones`, and `*_SetAt` / `onboardingCompletedAt` timestamps
 3. **Map the writer-model provider ID:** `claudeAgent` in `sourceControlWriterModelSelection` and `textGenerationModelSelection` is the default Claude provider instance ID. If the target machine uses a different Claude `providerInstances` key, map `instanceId` to that local provider (or keep the machine's existing writer model if no Claude provider is configured).
 4. Validate JSON before writing. **No restart is required** — T3 Code reloads `~/.t3/userdata/*.json` live.
-5. **Do not** copy `t3/t3.json.template` into any repository as `t3.json` unless the user explicitly asks; when asked, strip all `//` comment lines so `t3.json` is valid strict JSON.
+5. **Do not** copy `configs/t3/t3.json.template` into any repository as `t3.json` unless the user explicitly asks; when asked, strip all `//` comment lines so `t3.json` is valid strict JSON.

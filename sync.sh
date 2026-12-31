@@ -3,7 +3,6 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PI_DIR="${HOME}/.pi/agent"
-T3_DIR="${HOME}/.t3/userdata"
 AGY_FILE="${HOME}/.gemini/config/config.json"
 CLAUDE_SKILLS_DIR="${HOME}/.claude/skills"
 
@@ -44,14 +43,6 @@ link_all() {
 cmd_sync() {
   echo ":: Syncing local configs -> $REPO_DIR/configs"
   copy_if_exists "$PI_DIR/settings.json" "$REPO_DIR/configs/pi/settings.json"
-  copy_if_exists "$T3_DIR/settings.json" "$REPO_DIR/configs/t3/settings.json"
-  copy_if_exists "$T3_DIR/client-settings.json" "$REPO_DIR/configs/t3/client-settings.json"
-  copy_if_exists "$T3_DIR/keybindings.json" "$REPO_DIR/configs/t3/keybindings.json"
-  if [[ -d "$T3_DIR/themes" ]]; then
-    mkdir -p "$REPO_DIR/configs/t3/themes"
-    cp -r "$T3_DIR/themes/." "$REPO_DIR/configs/t3/themes/"
-    echo "  [✓] $T3_DIR/themes -> $REPO_DIR/configs/t3/themes"
-  fi
   copy_if_exists "$AGY_FILE" "$REPO_DIR/configs/agy/config.json"
 
   link_all
@@ -69,14 +60,6 @@ cmd_sync() {
 cmd_apply() {
   echo ":: Applying $REPO_DIR/configs -> local"
   copy_if_exists "$REPO_DIR/configs/pi/settings.json" "$PI_DIR/settings.json"
-  copy_if_exists "$REPO_DIR/configs/t3/settings.json" "$T3_DIR/settings.json"
-  copy_if_exists "$REPO_DIR/configs/t3/client-settings.json" "$T3_DIR/client-settings.json"
-  copy_if_exists "$REPO_DIR/configs/t3/keybindings.json" "$T3_DIR/keybindings.json"
-  if [[ -d "$REPO_DIR/configs/t3/themes" ]]; then
-    mkdir -p "$T3_DIR/themes"
-    cp -r "$REPO_DIR/configs/t3/themes/." "$T3_DIR/themes/"
-    echo "  [✓] $REPO_DIR/configs/t3/themes -> $T3_DIR/themes"
-  fi
   copy_if_exists "$REPO_DIR/configs/agy/config.json" "$AGY_FILE"
   link_all
 }
@@ -86,8 +69,9 @@ case "${1:-}" in
   apply) cmd_apply ;;
   *)
     echo "Usage: $0 {sync|apply}"
-    echo "  sync   Copy local pi/t3/agy configs into repo, commit with skills, and push"
-    echo "  apply  Copy repo configs to local pi/t3/agy paths, link Pi extras and Claude Code skills"
+    echo "  sync   Copy local pi/agy configs into repo, commit with skills, and push"
+    echo "  apply  Copy repo pi/agy configs to local paths, link Pi extras and Claude Code skills"
+    echo "         (For T3 Code, deep-merge configs/t3/ manually — see configs/t3/README.md)"
     exit 1
     ;;
 esac
