@@ -5,7 +5,6 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 ## What's in This Folder
 
 - `settings.json` — Minimal server workflow preferences (`~/.t3/userdata/settings.json`) with all secrets, credentials, provider instances, local paths, machine/environment IDs, per-project overrides, internal flags, and personal theme/device toggles stripped.
-- `client-settings.json` — Minimal desktop client override (`~/.t3/userdata/client-settings.json`): only `mathRenderingEnabled: true`, since the rest of Ash's workflow matches T3's built-in defaults.
 - `themes/live-glass.json` — Optional custom dark theme (see **Ash's Look (Optional)** below).
 - `t3.json.template` — Per-repo `t3.json` starter template (modeled on Ash's Elaris setup: `worktreeSubmodules: "none"`, `UI setup`, `Check`).
 
@@ -24,7 +23,7 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 ## General Chat
 
 - **Projectless threads:** Press `mod+alt+n` (`chat.newWithoutProject`) to start a general chat thread without spinning up a git worktree.
-- **Chat ergonomics:** `promptSuggestionsEnabled: false`, `threadGroupsEnabled: true`, and `mathRenderingEnabled: true` for clean LaTeX rendering (everything else — `wordWrap`, `Enter` to send, `steer` follow-ups, `toolCallVisibility: "showAll"` — already uses T3's defaults).
+- **Chat ergonomics:** `promptSuggestionsEnabled: false` and `threadGroupsEnabled: true` (everything else — `wordWrap`, `Enter` to send, `steer` follow-ups, `toolCallVisibility: "showAll"` — already uses T3's defaults). Optional: turn on **Math Rendering** (`mathRenderingEnabled: true`) in Settings if you want LaTeX rendered in general chat.
 
 ## Ash's Look (Optional)
 
@@ -50,10 +49,8 @@ Kept separate from the core files so peers keep their own theme, fonts, and layo
 
 When applying this setup on a new or existing machine, **deep-merge** into the existing files in `~/.t3/userdata/` — **never overwrite**:
 
-1. Fetch the workflow files from `https://github.com/Ashur-D/.agents` (raw base: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/`):
-   - `configs/t3/settings.json` → deep-merge into `~/.t3/userdata/settings.json`
-   - `configs/t3/client-settings.json` → deep-merge into `~/.t3/userdata/client-settings.json` (**desktop app only**; skip on headless/web-only servers, and **quit the T3 desktop app before editing** so it doesn't overwrite your merge)
-   - Only apply **Ash's Look (Optional)** (`configs/t3/themes/live-glass.json` + the theme/font snippet above) if the user asks for it.
+1. Fetch `configs/t3/settings.json` from `https://github.com/Ashur-D/.agents` (raw URL: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/settings.json`) and deep-merge it into `~/.t3/userdata/settings.json`.
+   - Only apply **Ash's Look (Optional)** (`configs/t3/themes/live-glass.json` + the theme/font snippet above; quit the desktop T3 app before editing `client-settings.json`) if the user asks for it.
 2. **Always preserve existing machine-local keys**, especially:
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
    - `projectSettingsOverrides` and `projectScriptOverrides` (per-machine project IDs)
@@ -61,5 +58,5 @@ When applying this setup on a new or existing machine, **deep-merge** into the e
    - `previousWorktreesDirectories`, `environmentIcon`, `voiceMicrophone`, `voiceMicrophones`, and `*_SetAt` / `onboardingCompletedAt` timestamps
 3. **Map the utility-model provider ID:** `claudeAgent` in `textGenerationModelSelection` is the default Claude provider instance ID. If the target machine uses a different Claude `providerInstances` key, map `instanceId` to that local provider (or keep the machine's existing utility model if no Claude provider is configured).
 4. **Existing installations:** Review `storageCleanup` (if you keep gitignored files in worktrees) and `removeAgentCreditsOnMerge` (personal attribution preference) before merging.
-5. Validate JSON before writing. Server `settings.json` reloads live (no server restart needed); desktop `client-settings.json` is read on launch.
+5. Validate JSON before writing. Server `settings.json` reloads live (no server restart needed).
 6. **Do not** copy `configs/t3/t3.json.template` into any repository as `t3.json` unless the user explicitly asks.
