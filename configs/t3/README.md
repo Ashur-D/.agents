@@ -5,7 +5,8 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 ## What's in This Folder
 
 - `settings.json` — Minimal server workflow preferences (`~/.t3/userdata/settings.json`) with all secrets, credentials, provider instances, local paths, machine/environment IDs, per-project overrides, internal flags, and personal theme/device toggles stripped.
-- `themes/live-glass.json` — Optional custom dark theme (see **Ash's Look (Optional)** below).
+- `personal/settings.json` and `personal/client-settings.json` — Ash's own preferences (see **Ash's Personal Settings (Optional)** below).
+- `themes/live-glass.json` — Ash's custom dark theme, used by `personal/settings.json`.
 - `t3.json.template` — Per-repo `t3.json` starter template (modeled on Ash's Elaris setup: `worktreeSubmodules: "none"`, `UI setup`, `Check`).
 
 > `desktop-settings.json` is omitted because it only stores machine-local window bounds.
@@ -25,35 +26,31 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 - **Projectless threads:** Press `mod+alt+n` (`chat.newWithoutProject`) to start a general chat thread without spinning up a git worktree.
 - **Chat ergonomics:** `promptSuggestionsEnabled: false` and `threadGroupsEnabled: true` (everything else — `wordWrap`, `Enter` to send, `steer` follow-ups, `toolCallVisibility: "showAll"` — already uses T3's defaults). Optional: turn on **Math Rendering** (`mathRenderingEnabled: true`) in Settings if you want LaTeX rendered in general chat.
 
-## Ash's Look (Optional)
+## Ash's Personal Settings (Optional)
 
-Kept separate from the core files so peers keep their own theme, fonts, and layout when merging. If you also want Ash's visual setup:
+Kept separate from the shared `settings.json` so peers keep their own theme, fonts, and layout. To get Ash's full setup, apply the shared `settings.json` first, then:
 
 1. Copy `configs/t3/themes/live-glass.json` to `~/.t3/userdata/themes/live-glass.json`.
-2. Merge into `~/.t3/userdata/settings.json`:
-   ```json
-   {
-     "defaultTheme": "live-glass",
-     "defaultAppearance": "dark"
-   }
-   ```
-3. Merge into `~/.t3/userdata/client-settings.json` (uses `Maple Mono` if installed):
-   ```json
-   {
-     "fontFamilyCode": "Maple Mono",
-     "fontFamilySans": "Maple Mono"
-   }
-   ```
-4. **Optional 1-click toggles** (left out of the shared JSON so peers opt in deliberately):
-   - `settings.json`: `deleteOldToolCalls: true` (Labs DB pruning), `guestSharingEnabled: true`, `enableDeviceSupport: true` + `enableAgentDeviceAccess: true` (both are needed for agents to control simulators/emulators)
-   - `client-settings.json`: `mathRenderingEnabled: true`
+2. Deep-merge `configs/t3/personal/settings.json` into `~/.t3/userdata/settings.json`:
+   - Live Glass theme in dark mode
+   - Guest sharing
+   - Device support, plus agent access to simulators and emulators (agents need both)
+   - `deleteOldToolCalls`, which **permanently deletes** old tool calls and reasoning
+3. Quit the desktop app, then deep-merge `configs/t3/personal/client-settings.json` into `~/.t3/userdata/client-settings.json`:
+   - `persistComposerContextStrip`: keep branch and worktree controls below the composer after a thread starts
+   - `threadDetailsItems`: which items the thread details show (agent tasks, usage limits, context window, machine load, git actions, and so on)
+   - Notifications with sound, only when needed
+   - Load balancing on, environment identification off, math rendering on, English speech input
+   - `Maple Mono` as the code font (if installed)
+
+Favorites, model lists, microphones, and project overrides are left out because they depend on the machine.
 
 ## For Agents
 
 When applying this setup on a new or existing machine, **deep-merge** into the existing files in `~/.t3/userdata/` — **never overwrite**:
 
 1. Fetch `configs/t3/settings.json` from `https://github.com/Ashur-D/.agents` (raw URL: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/settings.json`) and deep-merge it into `~/.t3/userdata/settings.json`.
-   - Only apply **Ash's Look (Optional)** (`configs/t3/themes/live-glass.json` + the theme/font snippet above; quit the desktop T3 app before editing `client-settings.json`) if the user asks for it.
+   - Only apply **Ash's Personal Settings (Optional)** (`configs/t3/personal/` + `configs/t3/themes/live-glass.json`; quit the desktop T3 app before editing `client-settings.json`) if the user is Ash or asks for it.
 2. **Always preserve existing machine-local keys**, especially:
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
    - `projectSettingsOverrides` and `projectScriptOverrides` (per-machine project IDs)
@@ -66,7 +63,7 @@ When applying this setup on a new or existing machine, **deep-merge** into the e
 
 ## Migrating from an Earlier Version
 
-Because deep-merge never deletes keys, anyone who applied an earlier revision of this preset (PRs #2–#8) may still have keys that were later removed. Remove these from your live files unless you deliberately want them:
+Because deep-merge never deletes keys, anyone who applied an earlier revision of this preset (PRs #2–#8) may still have keys that were later removed. Remove these from your live files unless you deliberately want them (several are set on purpose by `personal/`, so keep those if you applied it):
 
 - **`~/.t3/userdata/settings.json`:**
   - `worktreeSubmodules` (was `"top-level"`, which blocks a repo's `t3.json` from setting its own submodule mode)
@@ -74,6 +71,6 @@ Because deep-merge never deletes keys, anyone who applied an earlier revision of
   - `sourceControlWriterModelSelection` (redundant — inherits `textGenerationModelSelection`)
   - `idleCompaction` (redundant — `"onReturn"` is T3's default)
   - `githubStarPromptDismissed`
-  - `defaultTheme` and `defaultAppearance` (only if you did not want **Ash's Look**)
+  - `defaultTheme` and `defaultAppearance` (only if you did not want **Ash's Personal Settings**)
 - **`~/.t3/userdata/client-settings.json`:** earlier revisions (PRs #2–#3) included non-default client settings beyond `mathRenderingEnabled` (such as `notificationMode`, `inAppNotificationsEnabled`, `loadBalancingEnabled`, `environmentIdentificationMode`, `speechLanguage`, `githubStarPromptDismissed`, `labsWarningAccepted`, and `threadDetailsItems`) — review those keys before deleting them.
 - **`~/.t3/userdata/keybindings.json`:** remove or reset if you copied the old full default list from an earlier revision.
