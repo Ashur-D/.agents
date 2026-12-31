@@ -29,7 +29,8 @@
   // gitignored files such as `.env` into a fresh worktree.
   "scripts": [
     {
-      // Runs automatically right after T3 creates a new worktree for a thread.
+      // Runs automatically right after T3 creates a new worktree (after importing
+      // scripts once per machine via Settings -> Projects -> Actions -> Import scripts).
       // `async: false` holds the agent until setup finishes.
       "name": "UI setup",
       "command": "./elaris setup --ui --skip-system-deps",

@@ -13,7 +13,7 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 ## Elaris / Coding
 
 - **Worktree-first workflow:** `defaultThreadEnvMode: "worktree"`, `fastWorktreeCheckout: true`, `defaultAutoPull: true`. Note that setting `defaultThreadEnvMode: "worktree"` globally intentionally overrides any repo's `t3.json` so all project threads use worktrees.
-- **Submodules & Elaris `t3.json`:** `worktreeSubmodules` is intentionally left unset in `settings.json` because T3's precedence is `project override` → `settings.json` → `t3.json` → `defaults`. Elaris now has a checked-in `t3.json` (`worktreeSubmodules: "none"`, `UI setup`, `Check`), so leaving it unset globally lets Elaris's `t3.json` take effect automatically.
+- **Submodules & Elaris `t3.json`:** `worktreeSubmodules` is intentionally left unset in `settings.json` because T3's precedence is `project override` → `settings.json` → `t3.json` → `defaults`. Elaris has a checked-in `t3.json`: `worktreeSubmodules: "none"` applies automatically, while `UI setup` and `Check` must be imported once per machine via **Settings → Projects → Actions → Import scripts**. Note that T3 skips `runOnWorktreeCreate` for worktrees created by an agent below Full access, so run `UI setup` manually when using Auto for Claude.
 - **Git & PR defaults:** `branchNamingMode: "semantic"`, `pullRequestMergeMethod: "squash"`, `removeAgentCreditsOnMerge: true` (opt-out if you prefer keeping AI co-author lines).
 - **Cleanup & resource hygiene:** `storageCleanup` prunes worktrees after 14 days and on merge/delete/unchanged (keeps uncommitted changes, though gitignored files like local `.env` are only protected if `worktreeKeepWhen` is `"any-local-files"`). *Idle compaction* (`"onReturn"`), *resume after limits* (off), and *background activity* (balanced) stay at T3's built-in defaults.
 - **Optional Labs DB cleanup:** `deleteOldToolCalls: true` is intentionally omitted from `settings.json` because it permanently deletes old tool calls/reasoning (2d for idle subagents, 30d for other threads once the DB exceeds 1 GiB). Enable it manually in Settings → Labs if you want it.
@@ -55,7 +55,7 @@ When applying this setup on a new or existing machine, **deep-merge** into the e
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
    - `projectSettingsOverrides` and `projectScriptOverrides` (per-machine project IDs)
    - `favorites`, `providerModelPreferences`, `usageModelAliases`
-   - `previousWorktreesDirectories`, `environmentIcon`, `voiceMicrophone`, `voiceMicrophones`, and `*_SetAt` / `onboardingCompletedAt` timestamps
+   - `previousWorktreesDirectories`, `environmentIcon`, `voiceMicrophone`, `voiceMicrophones`, `projectSettingsFolded`, `providerDisplayNamesMigrated`, and `*_SetAt` / `onboardingCompletedAt` timestamps
 3. **Map the utility-model provider ID:** `claudeAgent` in `textGenerationModelSelection` is the default Claude provider instance ID. If the target machine uses a different Claude `providerInstances` key, map `instanceId` to that local provider (or keep the machine's existing utility model if no Claude provider is configured).
 4. **Existing installations:** Review `storageCleanup` (if you keep gitignored files in worktrees) and `removeAgentCreditsOnMerge` (personal attribution preference) before merging. Check for any legacy keys listed under **Migrating from an Earlier Version** below and offer to remove them rather than deleting them silently.
 5. Validate JSON before writing. Server `settings.json` reloads live (no server restart needed).
@@ -70,7 +70,7 @@ Because deep-merge never deletes keys, anyone who applied an earlier revision of
   - `guestSharingEnabled`, `deleteOldToolCalls`, `enableAgentDeviceAccess`, `enableDeviceSupport`
   - `sourceControlWriterModelSelection` (redundant — inherits `textGenerationModelSelection`)
   - `idleCompaction` (redundant — `"onReturn"` is T3's default)
-  - `githubStarPromptDismissed`, `projectSettingsFolded`
+  - `githubStarPromptDismissed`
   - `defaultTheme` and `defaultAppearance` (only if you did not want **Ash's Look**)
 - **`~/.t3/userdata/client-settings.json`:** any keys merged from the removed `client-settings.json` preset (all were T3 defaults except `mathRenderingEnabled`), plus `labsWarningAccepted`.
 - **`~/.t3/userdata/keybindings.json`:** remove or reset if you copied the old full default list from an earlier revision.
