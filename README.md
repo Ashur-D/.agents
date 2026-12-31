@@ -6,12 +6,12 @@ Follows the `agentskills.io` (`~/.agents/skills`) standard for **Pi Coding Agent
 
 ```text
 ~/.agents/
-├── sync.sh              # Sync/apply local pi, t3, and agy configs
+├── sync.sh              # Sync/apply local pi and agy configs
 ├── skills/              # Canonical skills (~/.agents/skills — auto-discovered natively)
 └── configs/
     ├── agy/             # Antigravity userSettings (config.json)
     ├── pi/              # Pi settings
-    └── t3/              # T3 Code settings, client preferences, keybindings & themes
+    └── t3/              # Portable T3 Code workflow settings, template & optional theme (deep-merge; see configs/t3/README.md)
 ```
 
 ## ⚡ Quick Start
@@ -23,8 +23,8 @@ git clone https://github.com/Ashur-D/.agents.git ~/.agents
 
 ## 🛠️ Syncing Settings
 
-- `~/.agents/sync.sh sync` — Copy local `pi`, `t3`, and `agy` configs into `configs/`, then commit and push them with any new or changed skills. This repo is public, so check new skills first
-- `~/.agents/sync.sh apply` — Copy `configs/` from this repo to your local `pi`, `t3`, and `agy` paths, and link the Pi extras and Claude Code skills
+- `~/.agents/sync.sh sync` — Copy local `pi` and `agy` configs into `configs/`, then commit and push them with any new or changed skills. This repo is public, so check new skills first
+- `~/.agents/sync.sh apply` — Copy `configs/pi/` and `configs/agy/` to your local paths, and link the Pi extras and Claude Code skills. For T3 Code, deep-merge `configs/t3/` (see `configs/t3/README.md`) so local providers, credentials, and project overrides are preserved
 
 Machine-specific notes go in `skills/<name>/local.md`, which git ignores.
 
