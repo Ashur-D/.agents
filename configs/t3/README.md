@@ -16,7 +16,7 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 - **Worktree-first workflow:** `defaultThreadEnvMode: "worktree"`, `fastWorktreeCheckout: true`, `defaultAutoPull: true`. `worktreeSubmodules` is intentionally left unset globally because T3's precedence is `project override` → `settings.json` → `t3.json` → `defaults` — leaving it unset lets each repo's `t3.json` (such as Elaris's `"none"`) take effect.
 - **Git & PR defaults:** `branchNamingMode: "semantic"`, `pullRequestMergeMethod: "squash"`, `removeAgentCreditsOnMerge: true`.
 - **Cleanup & resource hygiene:** `storageCleanup` prunes worktrees after 14 days and on merge/delete/unchanged (keeping uncommitted changes), `deleteOldToolCalls: true`, `idleCompaction: "onReturn"`. *Resume after limits* (off) and *background activity* (balanced) stay at T3's built-in defaults.
-- **Fast writer/utility models:** `sourceControlWriterModelSelection` and `textGenerationModelSelection` use `claude-haiku-5-5` with `effort: low`.
+- **Fast writer/utility model:** `textGenerationModelSelection` uses `claude-haiku-5-5` with `effort: low` (which the git/PR writer inherits automatically).
 - **Debugging & scripts UI:** `toolCallVisibility: "showAll"` and `threadDetailsItems.scripts: true` surface full tool traces and one-click `UI setup` / `Check` actions in the thread panel; `diffFilesCollapsed: true` and `diffLayout: "stacked"` keep large diffs readable.
 - **Runtime access convention:** Use **Auto** access for Claude threads, and **Full access** only for Neon inside an isolated worktree.
 
@@ -68,6 +68,6 @@ When applying this setup on a new machine, **deep-merge** into the existing file
    - `projectSettingsOverrides` and `projectScriptOverrides` (per-machine project IDs)
    - `favorites`, `providerModelPreferences`, `usageModelAliases`
    - `previousWorktreesDirectories`, `environmentIcon`, `voiceMicrophone`, `voiceMicrophones`, and `*_SetAt` / `onboardingCompletedAt` timestamps
-3. **Map the writer-model provider ID:** `claudeAgent` in `sourceControlWriterModelSelection` and `textGenerationModelSelection` is the default Claude provider instance ID. If the target machine uses a different Claude `providerInstances` key, map `instanceId` to that local provider (or keep the machine's existing writer model if no Claude provider is configured).
+3. **Map the utility-model provider ID:** `claudeAgent` in `textGenerationModelSelection` is the default Claude provider instance ID. If the target machine uses a different Claude `providerInstances` key, map `instanceId` to that local provider (or keep the machine's existing utility model if no Claude provider is configured).
 4. Validate JSON before writing. Server `settings.json` reloads live (no server restart needed); desktop `client-settings.json` may need a UI reload or desktop app restart to pick up changes.
 5. **Do not** copy `configs/t3/t3.json.template` into any repository as `t3.json` unless the user explicitly asks; when asked, strip all `//` comment lines so `t3.json` is valid strict JSON.
