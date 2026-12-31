@@ -22,5 +22,11 @@
     ]
   },
   "threadGroupsEnabled": true,
-  "promptSuggestionsEnabled": false
+  "promptSuggestionsEnabled": false,
+  "defaultTheme": "live-glass",
+  "defaultAppearance": "dark",
+  "deleteOldToolCalls": true,
+  "guestSharingEnabled": true,
+  "enableDeviceSupport": true,
+  "enableAgentDeviceAccess": true
 }
