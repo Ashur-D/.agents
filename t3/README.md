@@ -6,7 +6,6 @@ Portable T3 Code setup for both **Elaris coding** and **general chatting**.
 
 - `settings.json` — Server preferences (`~/.t3/userdata/settings.json`) with all secrets, credentials, provider instances, local paths, machine/environment IDs, and per-project overrides stripped.
 - `client-settings.json` — Client/UI preferences (`~/.t3/userdata/client-settings.json`) with machine-specific state (window bounds, microphone device IDs, timestamps, provider-specific model lists) removed.
-- `keybindings.json` — Keyboard shortcuts (`~/.t3/userdata/keybindings.json`), including `mod+alt+n` → `chat.newWithoutProject`.
 - `themes/live-glass.json` — Custom dark theme referenced by `defaultTheme: "live-glass"`.
 - `t3.json.template` — Per-repo `t3.json` template mirroring Elaris's worktree setup (`worktreeSubmodules: "none"`, `UI setup`, `Check`).
 
@@ -33,7 +32,6 @@ When applying this setup on a new machine, **deep-merge** into the existing file
 1. Fetch the files from `https://github.com/Ashur-D/.agents` (raw base: `https://raw.githubusercontent.com/Ashur-D/.agents/main/t3/`):
    - `t3/settings.json` → deep-merge into `~/.t3/userdata/settings.json`
    - `t3/client-settings.json` → deep-merge into `~/.t3/userdata/client-settings.json`
-   - `t3/keybindings.json` → copy or merge into `~/.t3/userdata/keybindings.json` (preserve any local custom bindings)
    - `t3/themes/live-glass.json` → copy into `~/.t3/userdata/themes/live-glass.json`
 2. **Always preserve existing machine-local keys**, especially:
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
