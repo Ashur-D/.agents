@@ -1,15 +1,3 @@
 {
-  "diffFilesCollapsed": true,
-  "diffLayout": "stacked",
-  "pullRequestLinksOpenInApp": true,
-  "composerRichTextEnabled": true,
-  "sendShortcut": "enter",
-  "followUpBehavior": "steer",
-  "showSkillsInSlashMenu": true,
-  "toolCallVisibility": "showAll",
-  "threadDetailsItems": {
-    "scripts": true
-  },
-  "wordWrap": true,
   "mathRenderingEnabled": true
 }
