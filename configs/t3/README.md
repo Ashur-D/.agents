@@ -13,11 +13,11 @@ Portable T3 Code workflow setup for both **Elaris coding** and **general chattin
 
 ## Elaris / Coding
 
-- **Worktree-first workflow:** `defaultThreadEnvMode: "worktree"`, `fastWorktreeCheckout: true`, `defaultAutoPull: true`, `worktreeSubmodules: "top-level"` globally (overridden to `"none"` in `t3.json.template` for Elaris so `./elaris setup --ui --skip-system-deps` handles setup).
+- **Worktree-first workflow:** `defaultThreadEnvMode: "worktree"`, `fastWorktreeCheckout: true`, `defaultAutoPull: true`. `worktreeSubmodules` is intentionally left unset globally because T3's precedence is `project override` → `settings.json` → `t3.json` → `defaults` — leaving it unset lets each repo's `t3.json` (such as Elaris's `"none"`) take effect.
 - **Git & PR defaults:** `branchNamingMode: "semantic"`, `pullRequestMergeMethod: "squash"`, `removeAgentCreditsOnMerge: true`.
 - **Cleanup & resource hygiene:** `storageCleanup` prunes worktrees after 14 days and on merge/delete/unchanged (keeping uncommitted changes), `deleteOldToolCalls: true`, `idleCompaction: "onReturn"`. *Resume after limits* (off) and *background activity* (balanced) stay at T3's built-in defaults.
 - **Fast writer/utility models:** `sourceControlWriterModelSelection` and `textGenerationModelSelection` use `claude-haiku-5-5` with `effort: low`.
-- **Debugging & scripts UI:** `toolCallVisibility: "showAll"` and `threadDetailsItems.scripts: true` surface full tool traces and one-click `UI setup` / `Check` actions in the thread panel; `diffFilesCollapsed: true`, `diffIgnoreWhitespace: true`, `diffLayout: "stacked"` keep large diffs readable.
+- **Debugging & scripts UI:** `toolCallVisibility: "showAll"` and `threadDetailsItems.scripts: true` surface full tool traces and one-click `UI setup` / `Check` actions in the thread panel; `diffFilesCollapsed: true` and `diffLayout: "stacked"` keep large diffs readable.
 - **Runtime access convention:** Use **Auto** access for Claude threads, and **Full access** only for Neon inside an isolated worktree.
 
 ## General Chat
@@ -61,7 +61,7 @@ When applying this setup on a new machine, **deep-merge** into the existing file
 
 1. Fetch the workflow files from `https://github.com/Ashur-D/.agents` (raw base: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/`):
    - `configs/t3/settings.json` → deep-merge into `~/.t3/userdata/settings.json`
-   - `configs/t3/client-settings.json` → deep-merge into `~/.t3/userdata/client-settings.json`
+   - `configs/t3/client-settings.json` → deep-merge into `~/.t3/userdata/client-settings.json` (desktop app only; skip on headless/web-only servers)
    - Only apply **Ash's Look (Optional)** (`configs/t3/themes/live-glass.json` + the theme/font/layout snippet above) if the user asks for it.
 2. **Always preserve existing machine-local keys**, especially:
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
@@ -69,5 +69,5 @@ When applying this setup on a new machine, **deep-merge** into the existing file
    - `favorites`, `providerModelPreferences`, `usageModelAliases`
    - `previousWorktreesDirectories`, `environmentIcon`, `voiceMicrophone`, `voiceMicrophones`, and `*_SetAt` / `onboardingCompletedAt` timestamps
 3. **Map the writer-model provider ID:** `claudeAgent` in `sourceControlWriterModelSelection` and `textGenerationModelSelection` is the default Claude provider instance ID. If the target machine uses a different Claude `providerInstances` key, map `instanceId` to that local provider (or keep the machine's existing writer model if no Claude provider is configured).
-4. Validate JSON before writing. **No restart is required** — T3 Code reloads `~/.t3/userdata/*.json` live.
+4. Validate JSON before writing. Server `settings.json` reloads live (no server restart needed); desktop `client-settings.json` may need a UI reload or desktop app restart to pick up changes.
 5. **Do not** copy `configs/t3/t3.json.template` into any repository as `t3.json` unless the user explicitly asks; when asked, strip all `//` comment lines so `t3.json` is valid strict JSON.
