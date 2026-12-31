@@ -1,15 +1,15 @@
 # T3 Code Settings
 
-Portable T3 Code setup for both **Elaris coding** and **general chatting**.
+Portable T3 Code workflow setup for both **Elaris coding** and **general chatting** — without overriding your own theme, fonts, or local providers.
 
 ## What's in This Folder
 
-- `settings.json` — Server preferences (`~/.t3/userdata/settings.json`) with all secrets, credentials, provider instances, local paths, machine/environment IDs, and per-project overrides stripped.
-- `client-settings.json` — Client/UI preferences (`~/.t3/userdata/client-settings.json`) with machine-specific state (window bounds, microphone device IDs, timestamps, provider-specific model lists) removed.
-- `themes/live-glass.json` — Custom dark theme referenced by `defaultTheme: "live-glass"`.
+- `settings.json` — Core server workflow preferences (`~/.t3/userdata/settings.json`) with all secrets, credentials, provider instances, local paths, machine/environment IDs, per-project overrides, and personal theme/sharing flags stripped.
+- `client-settings.json` — Core client workflow preferences (`~/.t3/userdata/client-settings.json`) with machine-specific state (window bounds, microphone device IDs, timestamps, provider-specific model lists), personal theme/font/layout taste, and warning-skip flags removed.
+- `themes/live-glass.json` — Optional custom dark theme (see **Ash's Look (Optional)** below).
 - `t3.json.template` — Per-repo `t3.json` template mirroring Elaris's worktree setup (`worktreeSubmodules: "none"`, `UI setup`, `Check`).
 
-> `desktop-settings.json` is intentionally omitted because it only stores machine-local window bounds.
+> `desktop-settings.json` is omitted because it only stores machine-local window bounds.
 
 ## Elaris / Coding
 
@@ -23,16 +23,46 @@ Portable T3 Code setup for both **Elaris coding** and **general chatting**.
 ## General Chat
 
 - **Projectless threads:** Press `mod+alt+n` (`chat.newWithoutProject`) to start a general chat thread without spinning up a git worktree.
-- **Chat ergonomics:** `chatWidth: "comfortable"`, `wordWrap: true`, `sendShortcut: "enter"`, `followUpBehavior: "steer"`, `composerRichTextEnabled: true`, `promptSuggestionsEnabled: false`, `threadGroupsEnabled: true`, and `mathRenderingEnabled: true` for clean LaTeX rendering.
+- **Chat ergonomics:** `wordWrap: true`, `sendShortcut: "enter"`, `followUpBehavior: "steer"`, `composerRichTextEnabled: true`, `promptSuggestionsEnabled: false`, `threadGroupsEnabled: true`, and `mathRenderingEnabled: true` for clean LaTeX rendering.
+
+## Ash's Look (Optional)
+
+Kept separate from the core files so peers keep their own theme, fonts, and layout when merging. If you also want Ash's visual setup:
+
+1. Copy `t3/themes/live-glass.json` to `~/.t3/userdata/themes/live-glass.json`.
+2. Merge into `~/.t3/userdata/settings.json`:
+   ```json
+   {
+     "defaultTheme": "live-glass",
+     "defaultAppearance": "dark"
+   }
+   ```
+3. Merge into `~/.t3/userdata/client-settings.json` (uses `Maple Mono` if installed):
+   ```json
+   {
+     "chatWidth": "comfortable",
+     "diffColorScheme": "red-green",
+     "appearanceContrast": 100,
+     "glassOpacity": 80,
+     "panelAnimationDurationMs": 0,
+     "fontFamilyCode": "Maple Mono",
+     "fontFamilySans": "Maple Mono",
+     "fontSizeInterface": 16,
+     "fontSizePrompt": 14,
+     "fontSizeCode": 13,
+     "fontSizeTerminal": 12,
+     "fontSmoothing": true
+   }
+   ```
 
 ## For Agents
 
 When applying this setup on a new machine, **deep-merge** into the existing files in `~/.t3/userdata/` — **never overwrite**:
 
-1. Fetch the files from `https://github.com/Ashur-D/.agents` (raw base: `https://raw.githubusercontent.com/Ashur-D/.agents/main/t3/`):
+1. Fetch the workflow files from `https://github.com/Ashur-D/.agents` (raw base: `https://raw.githubusercontent.com/Ashur-D/.agents/main/t3/`):
    - `t3/settings.json` → deep-merge into `~/.t3/userdata/settings.json`
    - `t3/client-settings.json` → deep-merge into `~/.t3/userdata/client-settings.json`
-   - `t3/themes/live-glass.json` → copy into `~/.t3/userdata/themes/live-glass.json`
+   - Only apply **Ash's Look (Optional)** (`t3/themes/live-glass.json` + the theme/font/layout snippet above) if the user asks for it.
 2. **Always preserve existing machine-local keys**, especially:
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
    - `projectSettingsOverrides` and `projectScriptOverrides` (per-machine project IDs)
