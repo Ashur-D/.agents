@@ -1,0 +1,46 @@
+{
+  "defaultThreadEnvMode": "worktree",
+  "fastWorktreeCheckout": true,
+  "worktreeSubmodules": "top-level",
+  "defaultAutoPull": true,
+  "storageCleanup": {
+    "worktreeAfterDays": 14,
+    "worktreeOnMerge": true,
+    "worktreeOnDelete": true,
+    "worktreeUnchanged": true
+  },
+  "deleteOldToolCalls": true,
+  "branchNamingMode": "semantic",
+  "pullRequestMergeMethod": "squash",
+  "removeAgentCreditsOnMerge": true,
+  "sourceControlWriterModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-haiku-5-5",
+    "options": [
+      {
+        "id": "effort",
+        "value": "low"
+      }
+    ]
+  },
+  "textGenerationModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-haiku-5-5",
+    "options": [
+      {
+        "id": "effort",
+        "value": "low"
+      }
+    ]
+  },
+  "idleCompaction": "onReturn",
+  "threadGroupsEnabled": true,
+  "promptSuggestionsEnabled": false,
+  "projectSettingsFolded": true,
+  "defaultTheme": "live-glass",
+  "defaultAppearance": "dark",
+  "enableDeviceSupport": true,
+  "enableAgentDeviceAccess": true,
+  "guestSharingEnabled": true,
+  "githubStarPromptDismissed": true
+}
