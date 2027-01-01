@@ -1,20 +1,20 @@
 # T3 Code Settings
 
-Ash's T3 Code setup, for Elaris work and general chat. No logins, AI providers, or machine-specific settings are included.
+Ash's T3 Code setup, for coding projects and general chat. No logins, AI providers, or machine-specific settings are included.
 
 | File | What it is | Goes in `~/.t3/userdata/` as |
 | --- | --- | --- |
 | `settings.json` | Server settings: worktrees, git, cleanup, theme | `settings.json` |
 | `client-settings.json` | App settings: fonts, notifications, thread details | `client-settings.json` |
 | `themes/` | Live Glass (green, the default), plus Dusk, Ocean, Violet, Rose, and Mono | `themes/` |
-| `t3.json.template` | Starter `t3.json` for a new project, matching Elaris's | not installed |
+| `t3.json.template` | Starter `t3.json` for a new project, using Elaris's as the example | not installed |
 
 ## Setting Up a New PC
 
 1. Ask an agent to follow [For Agents](#for-agents) below.
 2. Sign in to your AI providers.
 3. Install the `Maple Mono` font, or T3 uses its normal one.
-4. For Elaris, click **Settings → Projects → Elaris → Actions → Import scripts** once.
+4. For each project with its own `t3.json`, such as Elaris, click **Settings → Projects → (project) → Actions → Import scripts** once.
 
 ## Locked Settings
 
@@ -31,7 +31,7 @@ Ash's T3 Code setup, for Elaris work and general chat. No logins, AI providers, 
 | `removeAgentCreditsOnMerge` | `true` | Strips AI credit when merging |
 | `worktreeSubmodules` | leave unset | A value here would override each repo's `t3.json` |
 
-The Elaris `UI setup` and `Check` actions are locked too.
+Actions imported from a project's `t3.json` are locked too, such as `UI setup` and `Check` in Elaris.
 
 ## Other Settings
 
@@ -44,11 +44,17 @@ The Elaris `UI setup` and `Check` actions are locked too.
 - **Beta:** workflows (from `~/.t3/workflows/`), background compaction, and thread pop-out windows.
 - **Left off on purpose:** `deleteOldToolCalls`, which permanently deletes old tool calls and reasoning.
 
-## Elaris
+## Projects with Their Own `t3.json`
 
-- Elaris has its own `t3.json`. It skips the Ladybird submodule and provides the `UI setup` and `Check` actions.
-- T3 skips `UI setup` when an agent below Full access creates the worktree. It still runs when you open the thread yourself, including in Claude Auto.
-- Use **Auto** access for Claude threads, and **Full access** only for Neon inside an isolated worktree.
+A project can keep a `t3.json` in its repo to choose how submodules are handled and to provide actions, such as a setup command for new worktrees. For example, Elaris's skips the Ladybird submodule and provides `UI setup` and `Check`.
+
+- Submodule handling applies automatically. Actions must be imported once per PC.
+- T3 skips the setup action when an agent below Full access creates the worktree. It still runs when you open the thread yourself, including in Claude Auto.
+- To add one to a new project, start from `t3.json.template`.
+
+## Agent Access
+
+Use **Auto** access for Claude threads, and **Full access** only for Neon inside an isolated worktree.
 
 ## For Agents
 
