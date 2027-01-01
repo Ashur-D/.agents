@@ -47,7 +47,7 @@ The Elaris `UI setup` and `Check` actions are locked too.
 
 - **Look:** Live Glass theme in dark mode (other colors are in Settings → Appearance once the theme files are copied), `Maple Mono` interface and code font (if installed).
 - **Composer context:** `persistComposerContextStrip` keeps branch and worktree controls below the composer after a thread starts.
-- **Thread details:** `threadDetailsItems` shows agent tasks, usage limits, context window, machine load, and git actions, and hides project scripts and open in editor.
+- **Thread details:** `threadDetailsItems` shows agent tasks, usage limits, context window, machine load, and git actions on top of T3's default items.
 - **Notifications:** with sound, only when needed.
 - **Devices and sharing:** guest sharing, plus `enableDeviceSupport` and `enableAgentDeviceAccess` (agents need both to control simulators and emulators).
 - **Beta features:** workflows (`workflowsEnabled`, run from `~/.t3/workflows/`), background compaction, and thread pop-out windows.
