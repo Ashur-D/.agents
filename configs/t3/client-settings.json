@@ -1,22 +1,18 @@
 {
   "persistComposerContextStrip": true,
   "threadDetailsItems": {
-    "openIn": false,
     "gitActions": true,
-    "repositories": true,
     "tasks": true,
     "usage": true,
     "context": true,
     "machineLoad": true,
-    "workspace": true,
+    "openIn": false,
     "scripts": false
   },
   "notificationMode": "notifications-and-sound",
+  "inAppNotificationsEnabled": true,
   "notificationsOnlyWhenNeeded": true,
-  "loadBalancingEnabled": true,
-  "environmentIdentificationMode": "none",
   "mathRenderingEnabled": true,
   "fontFamilyCode": "Maple Mono",
-  "fontFamilySans": "",
-  "speechLanguage": "en"
+  "fontFamilySans": "Maple Mono"
 }
