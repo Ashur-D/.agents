@@ -6,7 +6,8 @@
     "context": true,
     "machineLoad": true
   },
-  "notificationMode": "notifications-and-sound",
+  "notificationMode": "notifications",
+  "environmentIdentificationMode": "none",
   "inAppNotificationsEnabled": true,
   "notificationsOnlyWhenNeeded": true,
   "mathRenderingEnabled": true,
