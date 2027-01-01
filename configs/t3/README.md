@@ -38,7 +38,7 @@ Actions imported from a project's `t3.json` are locked too, such as `UI setup` a
 - **Small jobs:** Claude Haiku 5.5 on low effort writes commit and PR text.
 - **Chat:** thread groups on, prompt suggestions off, math rendering on. `mod+alt+n` starts a chat without a project or worktree.
 - **Look:** Live Glass in dark mode, with `Maple Mono` for the interface and code. The other colors are in **Settings → Appearance**.
-- **Composer and thread details:** branch and worktree controls stay below the composer. Thread details also show git actions, agent tasks, usage limits, context window, and machine load.
+- **Thread details:** also show git actions, agent tasks, usage limits, context window, and machine load.
 - **Notifications:** with sound, only when needed.
 - **Sharing:** guest links on.
 - **Beta:** workflows (from `~/.t3/workflows/`), background compaction, and thread pop-out windows.
