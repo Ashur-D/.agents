@@ -26,8 +26,6 @@
   "defaultTheme": "live-glass",
   "defaultAppearance": "dark",
   "guestSharingEnabled": true,
-  "enableDeviceSupport": true,
-  "enableAgentDeviceAccess": true,
   "workflowsEnabled": true,
   "backgroundCompactionEnabled": true
 }
