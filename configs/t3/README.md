@@ -11,6 +11,23 @@ Ash's T3 Code setup for both **Elaris coding** and **general chatting**, includi
 
 > `desktop-settings.json` is omitted because it only stores machine-local window bounds.
 
+## Locked Settings
+
+These worktree and git settings are settled. **Agents: do not change or remove them, in this repo or in a live `~/.t3/userdata/settings.json`, unless Ash names the setting and asks for that change.** General requests such as "clean up", "simplify", "sync", or "remove defaults" do not count. If a live value differs, report it and ask which one to keep.
+
+| Setting | Value |
+| --- | --- |
+| `defaultThreadEnvMode` | `"worktree"` |
+| `fastWorktreeCheckout` | `true` |
+| `defaultAutoPull` | `true` |
+| `storageCleanup` | 14 days, plus on merge, on delete, and when unchanged |
+| `branchNamingMode` | `"semantic"` |
+| `pullRequestMergeMethod` | `"squash"` |
+| `removeAgentCreditsOnMerge` | `true` |
+| `worktreeSubmodules` | leave unset, so each repo's `t3.json` decides |
+
+The Elaris `UI setup` and `Check` actions are locked too.
+
 ## Elaris / Coding
 
 - **Worktree-first workflow:** `defaultThreadEnvMode: "worktree"`, `fastWorktreeCheckout: true` (on macOS, clones a cached checkout; on other platforms, recent T3 builds — checked in 0.1.19 nightly — prepare the worktree while you type), `defaultAutoPull: true`. Note that setting `defaultThreadEnvMode: "worktree"` globally intentionally overrides any repo's `t3.json` so all project threads use worktrees.
