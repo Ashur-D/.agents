@@ -5,7 +5,7 @@ Ash's T3 Code setup for both **Elaris coding** and **general chatting**, includi
 ## What's in This Folder
 
 - `settings.json` — Server settings (`~/.t3/userdata/settings.json`), without secrets, credentials, provider instances, local paths, machine/environment IDs, or per-project overrides.
-- `client-settings.json` — Interface settings (`~/.t3/userdata/client-settings.json`).
+- `client-settings.json` — Interface settings (`~/.t3/userdata/client-settings.json`) that differ from T3's defaults, without machine-specific entries.
 - `themes/live-glass.json` — Ash's custom dark theme, used by `settings.json`.
 - `t3.json.template` — Per-repo `t3.json` starter template (modeled on Ash's Elaris setup: `worktreeSubmodules: "none"`, `UI setup`, `Check`).
 
@@ -28,18 +28,18 @@ Ash's T3 Code setup for both **Elaris coding** and **general chatting**, includi
 
 ## Personal Preferences
 
-- **Look:** Live Glass theme in dark mode, `Maple Mono` code font (if installed).
+- **Look:** Live Glass theme in dark mode, `Maple Mono` interface and code font (if installed).
 - **Composer context:** `persistComposerContextStrip` keeps branch and worktree controls below the composer after a thread starts.
-- **Thread details:** `threadDetailsItems` shows agent tasks, usage limits, context window, machine load, git actions, repositories, and workspace.
+- **Thread details:** `threadDetailsItems` shows agent tasks, usage limits, context window, machine load, and git actions, and hides project scripts and open in editor.
 - **Notifications:** with sound, only when needed.
 - **Devices and sharing:** guest sharing, plus `enableDeviceSupport` and `enableAgentDeviceAccess` (agents need both to control simulators and emulators).
-- **Other:** load balancing on, environment identification off, English speech input.
+- **Workflows:** `workflowsEnabled` runs workflows from `~/.t3/workflows/`.
 
 Favorites, model lists, microphones, and project overrides are left out because they depend on the machine.
 
 ## For Agents
 
-When applying this setup on a new or existing machine, **deep-merge** into the existing files in `~/.t3/userdata/` — **never overwrite**:
+When applying this setup on a new or existing machine, **deep-merge** into the existing files in `~/.t3/userdata/`. **Never overwrite a file, and never silently replace a value that is already set:** add missing keys, then list every key whose existing value differs from the repo and ask the user before changing any of them.
 
 1. Fetch `configs/t3/settings.json` from `https://github.com/Ashur-D/.agents` (raw URL: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/settings.json`) and deep-merge it into `~/.t3/userdata/settings.json`.
    - Copy `configs/t3/themes/live-glass.json` to `~/.t3/userdata/themes/live-glass.json`.
@@ -64,5 +64,5 @@ Because deep-merge never deletes keys, anyone who applied an earlier revision of
   - `sourceControlWriterModelSelection` (redundant — inherits `textGenerationModelSelection`)
   - `idleCompaction` (redundant — `"onReturn"` is T3's default)
   - `githubStarPromptDismissed`
-- **`~/.t3/userdata/client-settings.json`:** review any keys from PRs #2–#3 that are not in the current `client-settings.json` (such as `inAppNotificationsEnabled`, `githubStarPromptDismissed`, and `labsWarningAccepted`) before deleting them.
+- **`~/.t3/userdata/client-settings.json`:** review any keys from PRs #2–#3 that are not in the current `client-settings.json` (such as `githubStarPromptDismissed` and `labsWarningAccepted`) before deleting them.
 - **`~/.t3/userdata/keybindings.json`:** remove or reset if you copied the old full default list from an earlier revision.

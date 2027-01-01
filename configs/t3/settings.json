@@ -28,5 +28,6 @@
   "deleteOldToolCalls": true,
   "guestSharingEnabled": true,
   "enableDeviceSupport": true,
-  "enableAgentDeviceAccess": true
+  "enableAgentDeviceAccess": true,
+  "workflowsEnabled": true
 }
