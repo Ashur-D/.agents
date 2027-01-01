@@ -16,8 +16,8 @@
   "$schema": "https://t3.codes/schema/t3.json",
 
   // Optional: "worktree" (isolated git worktree per thread) or "local" (main checkout).
-  // Omit to inherit your global defaultThreadEnvMode.
-  "defaultThreadEnvMode": "worktree",
+  // Left out, as in Elaris, so each person's global defaultThreadEnvMode applies.
+  // "defaultThreadEnvMode": "worktree",
 
   // "none" skips git submodule checkout because the setup script handles it.
   // Allowed values: "recursive" | "top-level" | "none".
