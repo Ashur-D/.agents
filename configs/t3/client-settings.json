@@ -14,5 +14,6 @@
   "notificationsOnlyWhenNeeded": true,
   "mathRenderingEnabled": true,
   "fontFamilyCode": "Maple Mono",
-  "fontFamilySans": "Maple Mono"
+  "fontFamilySans": "Maple Mono",
+  "threadPopoutWindowsEnabled": true
 }
