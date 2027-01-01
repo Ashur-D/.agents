@@ -17,7 +17,7 @@ Ash's T3 Code setup for both **Elaris coding** and **general chatting**, includi
 - **Submodules & Elaris `t3.json`:** `worktreeSubmodules` is intentionally left unset in `settings.json` because T3's precedence is `project override` → `settings.json` → `t3.json` → `defaults`. Elaris has a checked-in `t3.json`: `worktreeSubmodules: "none"` applies automatically, while `UI setup` and `Check` must be imported once per machine via **Settings → Projects → Elaris → Actions → Import scripts**. T3 skips `UI setup` when an agent below Full access creates the worktree; it still runs when you open the thread yourself, including in Claude Auto.
 - **Git & PR defaults:** `branchNamingMode: "semantic"`, `pullRequestMergeMethod: "squash"`, `removeAgentCreditsOnMerge: true` (opt-out if you prefer keeping AI co-author lines).
 - **Cleanup & resource hygiene:** `storageCleanup` prunes worktrees after 14 days and on merge/delete/unchanged (keeps uncommitted changes, though gitignored files like local `.env` are only protected if `worktreeKeepWhen` is `"any-local-files"`). *Idle compaction* (`"onReturn"`), *resume after limits* (off), and *background activity* (balanced) stay at T3's built-in defaults.
-- **Labs DB cleanup:** `deleteOldToolCalls: true` **permanently deletes** old tool calls/reasoning (2d for idle subagents, 30d for other threads once the DB exceeds 1 GiB). Remove it if you want to keep them.
+- **Old tool call cleanup:** `deleteOldToolCalls` is left off because it permanently deletes old tool calls and reasoning.
 - **Fast utility/writer model:** `textGenerationModelSelection` uses `claude-haiku-5-5` with `effort: low` (which the git/PR writer inherits automatically).
 - **Runtime access convention:** Use **Auto** access for Claude threads, and **Full access** only for Neon inside an isolated worktree.
 
@@ -28,12 +28,12 @@ Ash's T3 Code setup for both **Elaris coding** and **general chatting**, includi
 
 ## Personal Preferences
 
-- **Look:** Live Glass theme in dark mode, `Maple Mono` interface and code font (if installed).
+- **Look:** Live Glass theme (midnight blue with an amber accent) in dark mode, `Maple Mono` interface and code font (if installed).
 - **Composer context:** `persistComposerContextStrip` keeps branch and worktree controls below the composer after a thread starts.
 - **Thread details:** `threadDetailsItems` shows agent tasks, usage limits, context window, machine load, and git actions, and hides project scripts and open in editor.
 - **Notifications:** with sound, only when needed.
 - **Devices and sharing:** guest sharing, plus `enableDeviceSupport` and `enableAgentDeviceAccess` (agents need both to control simulators and emulators).
-- **Workflows:** `workflowsEnabled` runs workflows from `~/.t3/workflows/`.
+- **Beta features:** workflows (`workflowsEnabled`, run from `~/.t3/workflows/`), background compaction, and thread pop-out windows.
 
 Favorites, model lists, microphones, and project overrides are left out because they depend on the machine.
 
@@ -44,7 +44,7 @@ When applying this setup on a new or existing machine, **deep-merge** into the e
 1. Fetch `configs/t3/settings.json` from `https://github.com/Ashur-D/.agents` (raw URL: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/settings.json`) and deep-merge it into `~/.t3/userdata/settings.json`.
    - Copy `configs/t3/themes/live-glass.json` to `~/.t3/userdata/themes/live-glass.json`.
    - Quit the desktop T3 app, then deep-merge `configs/t3/client-settings.json` into `~/.t3/userdata/client-settings.json`.
-   - If the user is not Ash, ask before applying the **Personal Preferences** and `deleteOldToolCalls`.
+   - If the user is not Ash, ask before applying the **Personal Preferences**.
 2. **Always preserve existing machine-local keys**, especially:
    - `providerInstances` (local providers, API keys, tokens, credentials, binary/home paths)
    - `projectSettingsOverrides` and `projectScriptOverrides` (per-machine project IDs)
@@ -64,5 +64,6 @@ Because deep-merge never deletes keys, anyone who applied an earlier revision of
   - `sourceControlWriterModelSelection` (redundant — inherits `textGenerationModelSelection`)
   - `idleCompaction` (redundant — `"onReturn"` is T3's default)
   - `githubStarPromptDismissed`
+  - `deleteOldToolCalls` (permanently deletes old tool calls)
 - **`~/.t3/userdata/client-settings.json`:** review any keys from PRs #2–#3 that are not in the current `client-settings.json` (such as `githubStarPromptDismissed` and `labsWarningAccepted`) before deleting them.
 - **`~/.t3/userdata/keybindings.json`:** remove or reset if you copied the old full default list from an earlier revision.
