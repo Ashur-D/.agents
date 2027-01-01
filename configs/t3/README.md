@@ -6,7 +6,7 @@ Ash's T3 Code setup for both **Elaris coding** and **general chatting**, includi
 
 - `settings.json` — Server settings (`~/.t3/userdata/settings.json`), without secrets, credentials, provider instances, local paths, machine/environment IDs, or per-project overrides.
 - `client-settings.json` — Interface settings (`~/.t3/userdata/client-settings.json`) that differ from T3's defaults, without machine-specific entries.
-- `themes/live-glass.json` — Ash's custom dark theme, used by `settings.json`.
+- `themes/` — Ash's custom dark theme, Live Glass (`live-glass.json`, green, used by `settings.json`), plus Dusk, Ocean, Violet, Rose, and Mono color options.
 - `t3.json.template` — Per-repo `t3.json` starter template (modeled on Ash's Elaris setup: `worktreeSubmodules: "none"`, `UI setup`, `Check`).
 
 > `desktop-settings.json` is omitted because it only stores machine-local window bounds.
@@ -28,7 +28,7 @@ Ash's T3 Code setup for both **Elaris coding** and **general chatting**, includi
 
 ## Personal Preferences
 
-- **Look:** Live Glass theme (midnight blue with an amber accent) in dark mode, `Maple Mono` interface and code font (if installed).
+- **Look:** Live Glass theme in dark mode (other colors are in Settings → Appearance once the theme files are copied), `Maple Mono` interface and code font (if installed).
 - **Composer context:** `persistComposerContextStrip` keeps branch and worktree controls below the composer after a thread starts.
 - **Thread details:** `threadDetailsItems` shows agent tasks, usage limits, context window, machine load, and git actions, and hides project scripts and open in editor.
 - **Notifications:** with sound, only when needed.
@@ -42,7 +42,7 @@ Favorites, model lists, microphones, and project overrides are left out because 
 When applying this setup on a new or existing machine, **deep-merge** into the existing files in `~/.t3/userdata/`. **Never overwrite a file, and never silently replace a value that is already set:** add missing keys, then list every key whose existing value differs from the repo and ask the user before changing any of them.
 
 1. Fetch `configs/t3/settings.json` from `https://github.com/Ashur-D/.agents` (raw URL: `https://raw.githubusercontent.com/Ashur-D/.agents/main/configs/t3/settings.json`) and deep-merge it into `~/.t3/userdata/settings.json`.
-   - Copy `configs/t3/themes/live-glass.json` to `~/.t3/userdata/themes/live-glass.json`.
+   - Copy `configs/t3/themes/*.json` to `~/.t3/userdata/themes/`, asking before replacing a theme file that differs.
    - Quit the desktop T3 app, then deep-merge `configs/t3/client-settings.json` into `~/.t3/userdata/client-settings.json`.
    - If the user is not Ash, ask before applying the **Personal Preferences**.
 2. **Always preserve existing machine-local keys**, especially:
