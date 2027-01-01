@@ -52,5 +52,5 @@
     "terminalCursor": "#6cc5e8",
     "terminalSelection": "#6cc5e840"
   },
-  "css": "[data-chat-header]{border-color:transparent !important;box-shadow:none !important}"
+  "css": "[data-chat-header]{border-color:transparent !important;box-shadow:none !important}button[aria-label=\"Go back\"],button[aria-label=\"Go forward\"]{display:none !important}"
 }
