@@ -23,7 +23,7 @@ Ash's T3 Code setup, for coding projects and general chat. No logins, AI provide
 | Setting | Value | What it does |
 | --- | --- | --- |
 | `defaultThreadEnvMode` | `"worktree"` | Every project thread gets its own worktree, whatever the repo's `t3.json` says |
-| `fastWorktreeCheckout` | `true` | Prepares worktrees early (on macOS, clones a cached checkout) |
+| `fastWorktreeCheckout` | `true` | Prepares the worktree while you type (on macOS, clones a cached checkout) |
 | `defaultAutoPull` | `true` | Pulls automatically |
 | `storageCleanup` | 14 days, on merge, on delete, when unchanged | Removes old worktrees. Keeps uncommitted changes, but not gitignored files such as `.env` |
 | `branchNamingMode` | `"semantic"` | Readable branch names |
@@ -40,9 +40,9 @@ Actions imported from a project's `t3.json` are locked too, such as `UI setup` a
 - **Look:** Live Glass in dark mode, with `Maple Mono` for the interface and code. The other colors are in **Settings → Appearance**.
 - **Composer and thread details:** branch and worktree controls stay below the composer. Thread details also show git actions, agent tasks, usage limits, context window, and machine load.
 - **Notifications:** with sound, only when needed.
-- **Devices and sharing:** guest links on. Agents can control simulators and emulators, which needs both `enableDeviceSupport` and `enableAgentDeviceAccess`.
+- **Sharing:** guest links on.
 - **Beta:** workflows (from `~/.t3/workflows/`), background compaction, and thread pop-out windows.
-- **Left off on purpose:** `deleteOldToolCalls`, which permanently deletes old tool calls and reasoning.
+- **Left off on purpose:** `deleteOldToolCalls`, which permanently deletes old tool calls and reasoning, and `enableDeviceSupport` and `enableAgentDeviceAccess`, which let agents control phone simulators and emulators.
 
 ## Projects with Their Own `t3.json`
 
@@ -84,6 +84,6 @@ Merge into the existing files. **Never overwrite a file or silently replace a va
 
 Merging never removes keys, so a PC set up from PRs #2–#8 may still have old ones. Offer to remove these, and do not delete them silently:
 
-- **`settings.json`:** `worktreeSubmodules` (blocks each repo's own choice), `deleteOldToolCalls`, `sourceControlWriterModelSelection` and `idleCompaction` (both redundant), `githubStarPromptDismissed`
+- **`settings.json`:** `worktreeSubmodules` (blocks each repo's own choice), `deleteOldToolCalls`, `enableDeviceSupport`, `enableAgentDeviceAccess`, `sourceControlWriterModelSelection` and `idleCompaction` (both redundant), `githubStarPromptDismissed`
 - **`client-settings.json`:** keys from PRs #2–#3 that are not in the current file
 - **`keybindings.json`:** the full default list, if it was copied from an older version
