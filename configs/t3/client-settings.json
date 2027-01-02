@@ -13,5 +13,5 @@
   "mathRenderingEnabled": true,
   "fontFamilyCode": "Maple Mono",
   "fontFamilySans": "Maple Mono",
-  "threadPopoutWindowsEnabled": true
+  "threadPopoutWindowsEnabled": false
 }
