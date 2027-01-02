@@ -13,5 +13,6 @@
   "mathRenderingEnabled": true,
   "fontFamilyCode": "Maple Mono",
   "fontFamilySans": "Maple Mono",
-  "threadPopoutWindowsEnabled": false
+  "threadPopoutWindowsEnabled": false,
+  "chatWidth": "wide"
 }

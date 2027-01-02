@@ -29,11 +29,11 @@
   "workflowsEnabled": false,
   "backgroundCompactionEnabled": true,
   "sourceControlWriterModelSelection": {
-    "instanceId": "claudeAgent",
-    "model": "claude-haiku-5-5",
+    "instanceId": "antigravity",
+    "model": "gemini-helium",
     "options": [
       {
-        "id": "effort",
+        "id": "thought_level",
         "value": "low"
       }
     ]

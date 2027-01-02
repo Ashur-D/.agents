@@ -71,8 +71,8 @@ Actions imported from a project's `t3.json` are locked too, such as a project's 
 
 ## Other Settings
 
-- **Small jobs:** Gemini Helium on low thinking is the general writing model. Claude Haiku 5.5 on low effort writes commit and PR text.
-- **Chat:** thread groups on, prompt suggestions off, math rendering on. `mod+alt+n` starts a chat without a project or worktree.
+- **Small jobs:** Gemini Helium on low thinking does all text generation, including commit and PR text.
+- **Chat:** wide layout, thread groups on, prompt suggestions off, math rendering on. `mod+alt+n` starts a chat without a project or worktree.
 - **Look:** Live Glass (Pollen) in dark mode, with `Maple Mono` for the interface and code. The theme hides the back and forward arrows; `mod+[` and `mod+]` still work. The environment label is off.
 - **Thread details:** also show git actions, agent tasks, usage limits, context window, and machine load.
 - **Notifications:** silent, only when needed.
@@ -99,7 +99,7 @@ Merge into the existing files. **Never overwrite a file or silently replace a va
 1. Get the files from `configs/t3/` in `https://github.com/Ashur-D/.agents`.
 2. Copy `themes/*.json`. Ask before replacing a theme that differs, since Pollen may have generated newer colors.
 3. Deep-merge `settings.json`. T3 picks it up without a restart.
-   - `antigravity` in `textGenerationModelSelection` and `claudeAgent` in `sourceControlWriterModelSelection` are the default Antigravity and Claude provider IDs. If this machine uses other IDs, use those. If it lacks a provider, keep its current model for that setting.
+   - `antigravity` in `textGenerationModelSelection` and `sourceControlWriterModelSelection` is the default Antigravity provider ID. If this machine uses another ID, use that. If it has no Antigravity provider, keep its current models.
    - Mention what `storageCleanup` does to gitignored files before applying it.
 4. Have the user quit the T3 desktop app, deep-merge `client-settings.json`, then reopen it. A running app overwrites edits to this file.
 5. Check that both files are valid JSON.
