@@ -35,7 +35,7 @@ Then, with that `environmentId`:
   `target_required` when `target.projectId` is missing.
 
 If the repository is not registered there, look for an existing checkout first,
-since Elaris lives in `~/Projects/elaris`. Register it with `t3_project_create`,
+such as in `~/Projects/<name>`. Register it with `t3_project_create`,
 or clone with `t3_project_clone` into `~/Projects/<name>` and then register it.
 Use the laptop's "No project" entry only for work that needs no repository.
 
