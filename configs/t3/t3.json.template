@@ -1,8 +1,8 @@
-// Per-repo T3 Code project configuration template (mirrored from Elaris).
+// Per-repo T3 Code project configuration template.
 //
 // How to adapt for a repository:
 // 1. Copy this file to `<repo-root>/t3.json` (only when asked).
-// 2. Replace the commands/names below if adapting for another repo (e.g. `pnpm install`).
+// 2. Replace the example `pnpm` commands below with the repo's own.
 // 3. Remove all `//` comment lines — `t3.json` must be valid strict JSON.
 //
 // Precedence in T3 Code (highest to lowest):
@@ -16,10 +16,11 @@
   "$schema": "https://t3.codes/schema/t3.json",
 
   // Optional: "worktree" (isolated git worktree per thread) or "local" (main checkout).
-  // Left out, as in Elaris, so each person's global defaultThreadEnvMode applies.
+  // Left out so each person's global defaultThreadEnvMode applies.
   // "defaultThreadEnvMode": "worktree",
 
-  // "none" skips git submodule checkout because the setup script handles it.
+  // "none" skips git submodule checkout, for when the setup script handles it.
+  // Remove this line if the repo needs its submodules.
   // Allowed values: "recursive" | "top-level" | "none".
   "worktreeSubmodules": "none",
 
@@ -32,8 +33,8 @@
       // Runs automatically right after T3 creates a new worktree (after importing
       // scripts once per machine via Settings -> Projects -> Actions -> Import scripts).
       // `async: false` holds the agent until setup finishes.
-      "name": "UI setup",
-      "command": "./elaris setup --ui --skip-system-deps",
+      "name": "Setup",
+      "command": "pnpm install",
       "icon": "configure",
       "runOnWorktreeCreate": true,
       "async": false
@@ -41,7 +42,7 @@
     {
       // Manual check action available from the T3 scripts menu / thread details panel.
       "name": "Check",
-      "command": "./elaris check",
+      "command": "pnpm test",
       "icon": "test",
       "runOnWorktreeCreate": false
     }

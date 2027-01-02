@@ -12,6 +12,23 @@
   "pullRequestMergeMethod": "squash",
   "removeAgentCreditsOnMerge": true,
   "textGenerationModelSelection": {
+    "instanceId": "antigravity",
+    "model": "gemini-helium",
+    "options": [
+      {
+        "id": "thought_level",
+        "value": "low"
+      }
+    ]
+  },
+  "threadGroupsEnabled": true,
+  "promptSuggestionsEnabled": false,
+  "defaultTheme": "live-glass-pollen",
+  "defaultAppearance": "dark",
+  "guestSharingEnabled": true,
+  "workflowsEnabled": false,
+  "backgroundCompactionEnabled": true,
+  "sourceControlWriterModelSelection": {
     "instanceId": "claudeAgent",
     "model": "claude-haiku-5-5",
     "options": [
@@ -21,11 +38,5 @@
       }
     ]
   },
-  "threadGroupsEnabled": true,
-  "promptSuggestionsEnabled": false,
-  "defaultTheme": "live-glass",
-  "defaultAppearance": "dark",
-  "guestSharingEnabled": true,
-  "workflowsEnabled": true,
-  "backgroundCompactionEnabled": true
+  "captainsEnabled": true
 }

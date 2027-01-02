@@ -33,7 +33,7 @@ Skills remain flat under `skills/<name>/SKILL.md` for `agentskills.io` and harne
 
 | Creator / Repo | Skills |
 | :--- | :--- |
-| **Custom** | `tech-ethics-writer`, `laptop-agents`, `laptop-agents-elaris`, `manage-threads` |
+| **Custom** | `tech-ethics-writer`, `laptop-agents`, `manage-threads` |
 | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) (`pstack`) | `teach`, `how`, `why`, `technical-writing`, `unslop` |
 | [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills) | `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `writing-skills` |
 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills) | `grilling`, `improve-codebase-architecture`, `triage` |
